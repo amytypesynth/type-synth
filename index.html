@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amy Keeney</title>
+<meta name="description" content="Amy Keeney builds connective tissue between complicated systems and people who have to make decisions about them.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#cfc8f5,#1b1733);
+  --ink:light-dark(#1b1636,#ece8ff);
+  --soft:light-dark(#463f73,#b9b2e6);
+  --a:light-dark(#ff6b3d,#ff7f55);
+  --b:light-dark(#ffd166,#f2c14e);
+  --link:light-dark(#1b1636,#ffd166)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;
+  min-height:100vh;display:grid;align-items:center}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:3rem;align-items:center;
+  max-width:1180px;margin:0 auto;padding:3rem 1.5rem}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(2.4rem,1.6rem + 3vw,3.4rem);line-height:1.05;margin:0 0 1.5rem}
+p{margin:0 0 1rem;max-width:34em}
+.status{margin-top:2rem;font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--soft)}
+nav{margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:.75rem}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:1.5px solid var(--ink);border-radius:999px;
+  color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{background:var(--ink);color:var(--bg)}
+nav a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+svg{width:100%;height:auto;display:block}
+.one{fill:var(--a)}.two{fill:var(--b)}.tie{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.one,.two,.tie{animation:wob 9s ease-in-out infinite alternate}
+.two{animation-duration:11s;animation-name:wob2}
+.tie{animation-name:pull;animation-duration:9s}
+@keyframes wob{to{transform:translate(6px,-8px) rotate(4deg)}}
+@keyframes wob2{to{transform:translate(-8px,6px) rotate(-5deg)}}
+@keyframes pull{to{transform:translate(-1px,-1px)}}
+.one{transform-origin:110px 150px}.two{transform-origin:300px 270px}
+@media (prefers-reduced-motion:reduce){.one,.two,.tie{animation:none}}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:2rem}
+  .art{order:-1;max-width:300px}}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Amy Keeney</h1>
+    <p>I build connective tissue between complicated systems and people who have to make decisions about them, whether that's a customer deciding what to share or an executive deciding what to say.</p>
+    <p>I came to tech as a writer and an artist, and I still work like one. When smart people are stuck, I look for words and pictures that get them moving.</p>
+    <p class="status">This site is getting rebuilt from scratch, with a little more whimsy this time.</p>
+  </section>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <path class="tie" d="M150 175 C 200 190, 215 230, 262 248"/>
+      <path class="tie" d="M145 190 C 190 220, 225 245, 258 262" opacity=".45"/>
+      <path class="one" d="M110 55c48 0 92 30 96 78 4 50-30 100-82 106-52 6-98-26-104-74C14 115 52 55 110 55z"/>
+      <path class="two" d="M300 190c44 4 78 40 74 84-4 46-44 80-90 76-44-4-74-42-70-86 4-46 40-78 86-74z"/>
+    </svg>
+  </div>
+</main>
+</body>
+</html>
