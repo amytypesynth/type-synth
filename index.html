@@ -26,10 +26,9 @@
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;
   min-height:100vh;display:grid;align-items:center}
-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:3rem;align-items:center;
-  max-width:1180px;margin:0 auto;padding:3rem 1.5rem}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;width:100%;max-width:800px;margin:0 auto;padding:3rem 1.5rem}
 h1{font-family:Geist,system-ui,sans-serif;font-weight:500;font-size:clamp(1.6rem,1.4rem + 0.6vw,1.875rem);line-height:1.2;letter-spacing:-0.02em;margin:0 0 1.5rem}
-p{margin:0 0 1rem;max-width:34em;font-family:Literata,Georgia,serif;font-size:1.1875rem}
+p{margin:0 0 1rem;font-family:Literata,Georgia,serif;font-size:1.1875rem}
 .status{margin-top:1.5rem;font-style:italic;font-size:1.125rem;color:var(--soft)}
 nav{margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:.75rem}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:1.5px solid var(--ink);border-radius:999px;
@@ -37,16 +36,16 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;bo
 nav a:hover{background:var(--ink);color:var(--bg)}
 nav a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
-.one{fill:var(--a)}.two{fill:var(--b)}.three{fill:var(--c)}.tie{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.one{fill:var(--a)}.two{fill:var(--b)}.three{fill:var(--c)}.tie{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .blend{mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){.blend{mix-blend-mode:normal}}
-.motion{margin-top:.5rem;min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--soft);cursor:pointer;
+.motion{min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--soft);cursor:pointer;
   font:500 .8125rem Geist,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .motion:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
-.artwrap{display:flex;flex-direction:column;align-items:flex-end}
-.art{width:100%}
-@media (max-width:760px){body{align-items:start}main{grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:2.5rem 1.5rem}
-  .artwrap{order:-1;flex-direction:row;align-items:center;justify-content:space-between}.art{width:72px}.motion{margin-top:0}}
+.artwrap{order:-1;display:flex;align-items:center;justify-content:space-between}
+.art{width:150px}
+.motion{margin-top:0}
+@media (max-width:760px){body{align-items:start}main{gap:1.25rem;padding:2.5rem 1.5rem}.art{width:88px}}
 </style>
 </head>
 <body>
