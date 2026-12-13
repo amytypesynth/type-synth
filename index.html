@@ -39,12 +39,8 @@ svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
 .one{fill:var(--a)}.two{fill:var(--b)}.three{fill:var(--c)}.tie{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .blend{mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){.blend{mix-blend-mode:normal}}
-.motion{min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--soft);cursor:pointer;
-  font:500 .8125rem Geist,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
-.motion:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
-.artwrap{order:-1;display:flex;align-items:center;justify-content:space-between}
-.art{width:150px}
-.motion{margin-top:0}
+.art{order:-1;display:block;width:150px;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:12px;justify-self:start}
+.art:focus-visible{outline:3px solid var(--c);outline-offset:6px}
 @media (max-width:760px){body{align-items:start}main{gap:1.25rem;padding:2.5rem 1.5rem}.art{width:88px}}
 </style>
 </head>
@@ -62,9 +58,8 @@ svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
       <a href="mailto:amy@typesynth.com">amy@typesynth.com</a>
     </nav>
   </section>
-  <div class="artwrap">
-  <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 400 400">
+  <button class="art" id="motion" type="button" aria-label="Illustration of three round shapes in orange, yellow and blue, joined by lines.">
+    <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
       <defs>
         <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/>
@@ -81,9 +76,7 @@ svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
         <g id="gm" class="blend" transform="translate(290 255) scale(.84)"><path class="two" d="M6 -80c44 4 78 40 74 84-4 46-44 80-90 76-44-4-74-42-70-86 4-46 40-78 86-74z"/></g>
       </g>
     </svg>
-  </div>
-  <button class="motion" id="motion" type="button" hidden>Pause motion</button>
-  </div>
+  </button>
 </main>
 <script>
 (function(){
@@ -114,8 +107,9 @@ svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
     if(last!==null)clock+=Math.min(.1,(now-last)/1000)*SPEED;
     last=now;draw(clock);requestAnimationFrame(frame);
   }
-  function label(){btn.textContent=paused?'Play motion':'Pause motion';}
-  btn.hidden=false;label();
+  function label(){var a=paused?'They are still. Click to start the motion.':'They are gently bouncing. Click to pause the motion.';
+    btn.setAttribute('aria-label','Illustration of three round shapes in orange, yellow and blue, joined by lines. '+a);btn.title=paused?'Click to start the motion':'Click to pause the motion';}
+  label();
   btn.addEventListener('click',function(){paused=!paused;label();if(!paused){last=null;requestAnimationFrame(frame);}});
   draw(0);
   if(!paused)requestAnimationFrame(frame);
