@@ -18,7 +18,8 @@
   --ink:light-dark(#1b1a17,#f1ece2);
   --soft:light-dark(#4a4740,#c9c2b4);
   --a:light-dark(#ff6b3d,#ff7f55);
-  --b:light-dark(#ffd166,#f2c14e);
+  --b:light-dark(#d9a521,#f2c14e);
+  --c:light-dark(#1c86d6,#4aa3e8);
   --link:light-dark(#1b1a17,#ffd166)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -35,18 +36,17 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;bo
   color:var(--ink);text-decoration:none;font-weight:500;font-size:.9375rem}
 nav a:hover{background:var(--ink);color:var(--bg)}
 nav a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
-svg{width:100%;height:auto;display:block}
-.one{fill:var(--a)}.two{fill:var(--b)}.tie{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
-.one,.two,.tie{animation:wob 9s ease-in-out infinite alternate}
-.two{animation-duration:11s;animation-name:wob2}
-.tie{animation-name:pull;animation-duration:9s}
-@keyframes wob{to{transform:translate(6px,-8px) rotate(4deg)}}
-@keyframes wob2{to{transform:translate(-8px,6px) rotate(-5deg)}}
-@keyframes pull{to{transform:translate(-1px,-1px)}}
-.one{transform-origin:110px 150px}.two{transform-origin:300px 270px}
-@media (prefers-reduced-motion:reduce){.one,.two,.tie{animation:none}}
+svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
+.one{fill:var(--a)}.two{fill:var(--b)}.three{fill:var(--c)}.tie{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.blend{mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.blend{mix-blend-mode:normal}}
+.motion{margin-top:.5rem;min-height:44px;padding:0 .25rem;border:0;background:none;color:var(--soft);cursor:pointer;
+  font:500 .8125rem Geist,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.motion:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:6px}
+.artwrap{display:flex;flex-direction:column;align-items:flex-end}
+.art{width:100%}
 @media (max-width:760px){body{align-items:start}main{grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:2.5rem 1.5rem}
-  .art{order:-1;width:64px}}
+  .artwrap{order:-1;flex-direction:row;align-items:center;justify-content:space-between}.art{width:72px}.motion{margin-top:0}}
 </style>
 </head>
 <body>
@@ -63,14 +63,64 @@ svg{width:100%;height:auto;display:block}
       <a href="mailto:amy@typesynth.com">amy@typesynth.com</a>
     </nav>
   </section>
+  <div class="artwrap">
   <div class="art" aria-hidden="true">
     <svg viewBox="0 0 400 400">
-      <path class="tie" d="M150 175 C 200 190, 215 230, 262 248"/>
-      <path class="tie" d="M145 190 C 190 220, 225 245, 258 262" opacity=".45"/>
-      <path class="one" d="M110 55c48 0 92 30 96 78 4 50-30 100-82 106-52 6-98-26-104-74C14 115 52 55 110 55z"/>
-      <path class="two" d="M300 190c44 4 78 40 74 84-4 46-44 80-90 76-44-4-74-42-70-86 4-46 40-78 86-74z"/>
+      <defs>
+        <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/>
+          <feDisplacementMap in="SourceGraphic" scale="5"/>
+        </filter>
+      </defs>
+      <g filter="url(#rough)">
+        <path class="tie" id="t0" d="M199 185 Q 214 211, 223 190"/>
+        <path class="tie" id="t1" opacity=".45" d="M190 197 Q 213 229, 214 202"/>
+        <path class="tie" id="t2" d="M103 285 Q 120 245, 112 205"/>
+        <path class="tie" id="t3" opacity=".45" d="M116 290 Q 138 250, 126 210"/>
+        <g id="gb" transform="translate(80 331) scale(.95)"><path class="three" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g>
+        <g id="gt" class="blend" transform="translate(140 137) scale(.84)"><path class="one" d="M0 -92c48 0 92 30 96 78 4 50-30 100-82 106-52 6-98-26-104-74C-96 -32 -58 -92 0 -92z"/></g>
+        <g id="gm" class="blend" transform="translate(290 255) scale(.84)"><path class="two" d="M6 -80c44 4 78 40 74 84-4 46-44 80-90 76-44-4-74-42-70-86 4-46 40-78 86-74z"/></g>
+      </g>
     </svg>
   </div>
+  <button class="motion" id="motion" type="button" hidden>Pause motion</button>
+  </div>
 </main>
+<script>
+(function(){
+  var G={t:document.getElementById('gt'),m:document.getElementById('gm'),b:document.getElementById('gb')};
+  var btn=document.getElementById('motion');
+  // base x, y, scale, drift size, radius
+  var C={t:[140,128,.84,12,97],m:[290,246,.84,12,80],b:[80,322,.95,9,42]};
+  var ties=[['t','m'],['b','t']],K=['t','m','b'];
+  var paths=[0,1,2,3].map(function(i){return document.getElementById('t'+i);});
+  var paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,clock=0,last=null,SPEED=2.2;
+  function draw(t){
+    var w={t:[-Math.sin(t/7.5),Math.sin(t/11+1.3)],m:[-Math.sin(t/7.5),-Math.sin(t/11+2)],b:[Math.sin(t/9+2.1),Math.cos(t/13)]},P={};
+    K.forEach(function(k,i){var c=C[k],s=Math.abs(Math.sin(t*.5+i*1.25)),q=Math.pow(1-s,3);
+      var x=c[0]+c[3]*w[k][0],y=c[1]+c[3]*.6*w[k][1]+9-(k==='b'?26:16)*s;
+      P[k]=[x,y,c[4]*c[2]];
+      G[k].setAttribute('transform','translate('+x.toFixed(2)+' '+y.toFixed(2)+') rotate('+(4*w[k][1]).toFixed(2)+') scale('+(c[2]*(1+.07*q)).toFixed(3)+' '+(c[2]*(1-.07*q)).toFixed(3)+')');});
+    ties.forEach(function(pr,i){
+      var a=P[pr[0]],b=P[pr[1]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.sqrt(dx*dx+dy*dy),ux=dx/d,uy=dy/d,nx=-uy,ny=ux;
+      var gap=d-a[2]-b[2],show=gap>-6,sag=Math.min(10+6*Math.sin(t/8+i),Math.max(2,gap*.3));
+      for(var j=0;j<2;j++){var o=j?9:-5,p=paths[i*2+j];
+        var sx=a[0]+ux*a[2]*.9+nx*o,sy=a[1]+uy*a[2]*.9+ny*o,ex=b[0]-ux*b[2]*.9+nx*o,ey=b[1]-uy*b[2]*.9+ny*o;
+        p.setAttribute('d','M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q '+((sx+ex)/2+nx*(sag+o*.6)).toFixed(1)+' '+((sy+ey)/2+ny*(sag+o*.6)).toFixed(1)+', '+ex.toFixed(1)+' '+ey.toFixed(1));
+        p.style.display=show?'':'none';}
+    });
+  }
+  function frame(now){
+    if(paused)return;
+    if(last!==null)clock+=Math.min(.1,(now-last)/1000)*SPEED;
+    last=now;draw(clock);requestAnimationFrame(frame);
+  }
+  function label(){btn.textContent=paused?'Play motion':'Pause motion';}
+  btn.hidden=false;label();
+  btn.addEventListener('click',function(){paused=!paused;label();if(!paused){last=null;requestAnimationFrame(frame);}});
+  draw(0);
+  if(!paused)requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
