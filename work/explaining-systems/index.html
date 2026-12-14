@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A consent review for AI, and an amoeba · Amy Keeney</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..500;1,7..72,400&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eee2,#1c1a16);--ink:light-dark(#1b1a17,#f1ece2);--soft:light-dark(#4a4740,#c9c2b4);--line:light-dark(#d9d1c0,#3a362e);--card:light-dark(#fbf7ee,#24211c);
+--a:light-dark(#ff6b3d,#ff7f55);--b:light-dark(#d9a521,#f2c14e);--c:light-dark(#1c86d6,#4aa3e8)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1128px;margin:0 auto;padding:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header a{color:var(--ink);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+header .home{gap:.6rem}header .home svg{width:34px;height:34px}
+header nav{display:flex;gap:1.5rem;font-size:.9375rem}
+header nav a[aria-current]{border-bottom:2px solid var(--c);min-height:0;padding:.4rem 0 2px}
+a:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:4px}
+main{max-width:1128px;margin:0 auto;padding:1rem 1.5rem 4rem}
+.kicker{font-size:.8125rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:1.5rem 0 .5rem}
+.kicker a{color:inherit}
+h1{font-weight:500;font-size:clamp(1.6rem,1.4rem + 0.6vw,1.875rem);line-height:1.2;letter-spacing:-0.02em;margin:0 0 .75rem;max-width:26em}
+.meta{font-size:.875rem;color:var(--soft);margin:0 0 1rem}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:2.5rem;margin-top:2rem}
+.row h2{font-weight:500;font-size:1.0625rem;letter-spacing:-0.01em;margin:0;padding-top:.2rem}
+.row h2 small{display:block;font-weight:400;font-size:.8125rem;color:var(--soft);margin-top:.15rem}
+p{font-family:Literata,Georgia,serif;font-size:1.125rem;line-height:1.6;margin:0 0 1rem}
+p.kicker,p.meta{font-family:Geist,system-ui,sans-serif}
+p a{color:inherit;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:3px}
+figure{margin:2rem 0}
+figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+figure.phone{margin:.5rem 0 0;max-width:280px}
+figcaption{font-size:.8125rem;color:var(--soft);margin-top:.5rem}
+.blend{mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){.blend{mix-blend-mode:normal}}
+figure.layers{margin:1.5rem 0 0;max-width:340px}
+figure.amo{max-width:340px}
+figure.dia2{max-width:520px;margin:.25rem 0 0}
+figure.layers button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:12px}
+figure.layers button:focus-visible{outline:3px solid var(--c);outline-offset:6px}
+figure.layers svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
+.took p{font-size:1.25rem;font-weight:500;line-height:1.4;border-left:3px solid var(--a);padding-left:1rem;margin-bottom:1.1rem}
+figure.dia{display:grid;grid-template-columns:1fr auto 1.6fr;gap:1.5rem;align-items:center;border:1px solid var(--line);border-radius:6px;padding:2rem;background:var(--card)}
+.dia span{display:block;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:.4rem}
+.dia .in,.dia li{font-family:Literata,Georgia,serif;font-size:1.0625rem}
+.dia .arrow{font-size:1.5rem;color:var(--a)}
+.dia ul{list-style:none;margin:0;padding:0}.dia li{padding:.45rem 0;border-top:1px solid var(--line)}.dia li:first-child{border-top:0}
+.dia b{font-family:Geist,sans-serif;font-weight:500}
+.list{list-style:none;margin:2rem 0 0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:220px minmax(0,1fr);column-gap:2.5rem;align-items:baseline;padding:1.75rem 0;color:var(--ink);text-decoration:none}
+.list .n{font-weight:500;font-size:3.5rem;line-height:1;letter-spacing:-0.03em}
+.list li:nth-child(1) .n{color:var(--a)}.list li:nth-child(2) .n{color:var(--b)}.list li:nth-child(3) .n{color:var(--c)}
+.list .t{font-weight:500;font-size:1.25rem;line-height:1.3;letter-spacing:-0.01em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;display:block}
+.list .m{font-size:.875rem;color:var(--soft);display:block;margin-top:.35rem}
+.next{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.9375rem;font-weight:500}
+.next a{color:var(--ink);text-underline-offset:3px}
+figure.lead{margin:0 0 1.5rem}
+.jump{font-family:Geist,system-ui,sans-serif;font-size:.9375rem;display:flex;gap:1.5rem;margin:0 0 1rem}.jump a{color:var(--ink);text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+h2.sec{font-weight:500;font-size:1.0625rem;letter-spacing:-0.01em;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
+.poem h3{font-weight:500;font-size:1.0625rem;letter-spacing:-0.01em;margin:0;padding-top:.2rem;line-height:1.35}.poem p{line-height:1.7}.poem+.poem{margin-top:3.5rem}
+@media (max-width:760px){.poem h3{margin-bottom:.75rem}}
+.gal{columns:2;column-gap:1.5rem}
+.gal img{width:100%;height:auto;display:block;border-radius:6px;margin:0 0 1.5rem;break-inside:avoid}
+figure.lead img{border:0}
+@media (max-width:760px){.gal{columns:1}.gal img,figure.lead{margin-bottom:1rem}}
+@media (max-width:760px){header{padding:1rem 1.25rem}main{padding:.5rem 1.25rem 3rem}.row{display:block}.row h2{margin-bottom:.5rem}
+figure.dia{grid-template-columns:1fr;padding:1.25rem}.dia .arrow{transform:rotate(90deg);justify-self:start}
+.list a{display:block;padding:1.25rem 0}.list .n{display:block;font-size:2.5rem;margin-bottom:.5rem}}
+</style>
+</head>
+<body>
+<header><a class="home" href="/"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"><path d="M199 185L232 208"/><path d="M106 290L123 212"/></g><circle cx="80" cy="326" r="42" fill="var(--c)"/><circle cx="140" cy="132" r="84" fill="var(--a)"/><circle cx="290" cy="250" r="70" fill="var(--b)"/></svg>Amy Keeney</a><nav><a href="/work/">Work</a><a href="/personal/">Personal</a><a href="mailto:amy@typesynth.com">Get in touch</a></nav></header>
+<main>
+<p class="kicker"><a href="/work/">Work</a></p>
+<h1>A consent review for AI, and an amoeba</h1>
+<p class="meta">Microsoft</p>
+<section class="row"><h2>A consent review</h2><div class=""><p>Reviewing a consent flow means checking each new draft against the same guidance, again and again. I had helped write some of that guidance over the years.</p><p>I wrote down how I judge a consent flow clearly enough that AI could apply it. Give it a draft, and it returns a review: what's critical, what's important, what's minor, and a suggested fix for each. A UX engineer advised me on the technical side.</p></div></section>
+<section class="row"><h2></h2><div><figure class="layers dia2"><button type="button" id="dia" aria-label="Drawing of a striped square for a draft consent flow that slides all the way over a large round shape for the review, so the two overlap. Three lines fan out from it to three round shapes, a large one labeled Critical, a medium one labeled Important and a small one labeled Minor."><svg viewBox="0 0 540 240" aria-hidden="true" focusable="false"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path id="k0"/><path id="k1"/><path id="k2"/></g><g filter="url(#rough)"><g id="dsq" class="blend"><clipPath id="dclip"><rect width="110" height="110" rx="10"/></clipPath><path clip-path="url(#dclip)" d="M0 5h110M0 17h110M0 29h110M0 41h110M0 53h110M0 65h110M0 77h110M0 89h110M0 101h110" fill="none" stroke="var(--b)" stroke-width="7.5"/></g><g id="rv" class="blend"><path fill="var(--a)" d="M0 -92c48 0 92 30 96 78 4 50-30 100-82 106-52 6-98-26-104-74C-96 -32 -58 -92 0 -92z"/></g><g id="o0" class="blend"><path fill="var(--c)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g><g id="o1" class="blend"><path fill="var(--c)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g><g id="o2" class="blend"><path fill="var(--c)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g></g><g fill="currentColor"><circle id="d0" r="4.5"/><circle id="d1" r="4.5"/><circle id="d2" r="4.5"/></g><g font-family="Geist,system-ui,sans-serif" font-weight="500" font-size="17" fill="currentColor"><text x="100" y="226" text-anchor="middle" font-size="14">A draft</text><text x="228" y="226" text-anchor="middle" font-size="14">The review</text><text x="436" y="52">Critical</text><text x="436" y="126">Important</text><text x="436" y="198">Minor</text></g></svg></button><figcaption>Each issue comes with a suggested fix.</figcaption></figure></div></section>
+<section class="row"><h2></h2><div class=""><p>This is not the final review, and it doesn't make the decision. It helps designers get ready for the deeper review with legal and privacy, so those conversations start further along. Other designers at Microsoft use it that way, and some have used it as a starting point for skills of their own.</p></div></section>
+<section class="row"><h2>An amoeba</h2><div class=""><p>On another project, a working group was figuring out how to show engineers what a system was doing behind the scenes. I drew an amoeba on the whiteboard, one blob taking in everything around it, and a designer in the group turned that drawing into an animation.</p><figure class="layers amo"><button type="button" id="amo" aria-label="Drawing of an amoeba as one large orange shape whose outline slowly changes. Smaller yellow and blue shapes drift in from all sides and are taken in, one after another."><svg viewBox="0 0 380 300" aria-hidden="true" focusable="false"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g filter="url(#rough)"><path id="am" class="blend" fill="var(--a)"/><g id="a0" class="blend"><path fill="var(--b)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g><g id="a1" class="blend"><path fill="var(--c)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g><g id="a2" class="blend"><path fill="var(--b)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g><g id="a3" class="blend"><path fill="var(--c)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g><g id="a4" class="blend"><path fill="var(--b)" d="M0 -42c20 0 39 13 40 33 2 21-13 42-35 45-22 2-41-11-44-31C-41 -17 -24 -42 0 -42z"/></g></g></svg></button></figure></div></section>
+<section class="row"><h2>What I took from it</h2><div class="took"><p>The hard part is describing what good looks like, and helping an AI system and a human understand why when something doesn't meet the bar.</p></div></section>
+<p class="next">Next: <a href="/work/secure-by-design/">Secure by Design: teaching UX teams to think security</a></p>
+<script>
+(function(){var b=document.getElementById('dia');if(!b)return;var base=b.getAttribute('aria-label'),$=function(i){return document.getElementById(i);};
+var O=[[392,46,.74,31,4],[396,120,.56,23,3],[392,192,.4,17,2.5]],C=[222,120,56];
+var paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,clock=paused?9.4:0,last=null;
+function label(){b.setAttribute('aria-label',base+(paused?' It is still. Click to start the motion.':' Once the square is fully over the review, small dots travel along the lines. The shapes bounce slightly. Click to pause the motion.'));b.title=paused?'Click to start the motion':'Click to pause the motion';}
+function draw(t){var cy=C[1]+1.5*Math.sin(t*.7);$('rv').setAttribute('transform','translate('+C[0]+' '+cy.toFixed(2)+') scale(.58)');
+var m=Math.max(0,Math.min(1,(.5-.5*Math.cos(t*.3)-.15)/.7)),e=m*m*(3-2*m);var tc=((t*.3)%6.2832-2.3462)/.3;$('dsq').setAttribute('transform','translate('+(28+139*e).toFixed(2)+' '+(65+1.5*Math.sin(t*.7+1)).toFixed(2)+')');
+for(var i=0;i<3;i++){var o=O[i],y=o[1]+1.5-o[4]*Math.abs(Math.sin(t*.6+i*1.25));
+$('o'+i).setAttribute('transform','translate('+o[0]+' '+y.toFixed(2)+') scale('+o[2]+')');
+var dx=o[0]-C[0],dy=y-cy,d=Math.sqrt(dx*dx+dy*dy),ux=dx/d,uy=dy/d,x1=C[0]+ux*C[2]*.9,y1=cy+uy*C[2]*.9,x2=o[0]-ux*o[3]*.92,y2=y-uy*o[3]*.92;
+$('k'+i).setAttribute('d','M'+x1.toFixed(1)+' '+y1.toFixed(1)+' L '+x2.toFixed(1)+' '+y2.toFixed(1));
+var r=(tc-i*.5)/2.6,on=e>.999&&r>=0&&r<=1;r=Math.max(0,Math.min(1,r));$('d'+i).style.display=on?'':'none';$('d'+i).setAttribute('cx',(x1+(x2-x1)*r).toFixed(1));$('d'+i).setAttribute('cy',(y1+(y2-y1)*r).toFixed(1));}}
+function frame(now){if(paused)return;if(last!==null)clock+=Math.min(.1,(now-last)/1000);last=now;draw(clock);requestAnimationFrame(frame);}
+b.addEventListener('click',function(){paused=!paused;label();if(!paused){last=null;requestAnimationFrame(frame);}});
+label();draw(clock);if(!paused)requestAnimationFrame(frame);})();
+</script><script>
+(function(){var b=document.getElementById('amo');if(!b)return;var base=b.getAttribute('aria-label'),am=document.getElementById('am'),an=document.getElementById('an');
+var C=[190,150],S=[[.3,.5,0],[2.2,.62,.2],[3.6,.42,.4],[4.9,.55,.6],[1.2,.36,.8]];
+var paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches,clock=paused?40:0,last=null;
+function label(){b.setAttribute('aria-label',base+(paused?' It is still. Click to start the motion.':' Click to pause the motion.'));b.title=paused?'Click to start the motion':'Click to pause the motion';}
+function sm(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+function draw(t){var pull=0;for(var i=0;i<5;i++){var s=S[i],p=(t*.045+s[2])%1,a=s[0]+.25*Math.sin(t*.2+i);
+var r=p<.5?175-(175-62)*sm(p/.5):62-34*sm((p-.5)/.5),k=sm(p/.08)*(1-.45*sm((p-.5)/.3))*(1-sm((p-.88)/.12));
+if(p>.38&&p<.62)pull=Math.max(pull,1-Math.abs(p-.5)/.12);
+document.getElementById('a'+i).setAttribute('transform','translate('+(C[0]+r*Math.cos(a)).toFixed(2)+' '+(C[1]+r*.8*Math.sin(a)).toFixed(2)+') scale('+(s[1]*k).toFixed(3)+')');}
+var R=92*(1+.02*Math.sin(t*.8)+.03*Math.max(0,pull)),d='',N=72;for(var j=0;j<N;j++){var th=j/N*6.2832,r=R*(1+.075*Math.sin(2*th+t*.55)+.055*Math.sin(3*th-t*.4+1)+.035*Math.sin(5*th+t*.7+2));d+=(j?'L':'M')+(C[0]+r*Math.cos(th)).toFixed(1)+' '+(C[1]+r*Math.sin(th)).toFixed(1);}am.setAttribute('d',d+'z');}
+function frame(now){if(paused)return;if(last!==null)clock+=Math.min(.1,(now-last)/1000);last=now;draw(clock);requestAnimationFrame(frame);}
+b.addEventListener('click',function(){paused=!paused;label();if(!paused){last=null;requestAnimationFrame(frame);}});
+label();draw(clock);if(!paused)requestAnimationFrame(frame);})();
+</script>
+</main>
+</body>
+</html>
