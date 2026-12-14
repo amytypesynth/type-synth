@@ -25,26 +25,31 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;
-  min-height:100vh;display:grid;align-items:center}
-main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;width:100%;max-width:800px;margin:0 auto;padding:3rem 1.5rem}
+  min-height:100vh;display:grid;grid-template-rows:auto 1fr;align-items:center}
+header{width:100%;max-width:1128px;margin:0 auto;padding:1.5rem;display:flex;justify-content:flex-end}
+header nav{display:flex;gap:1.5rem;font-size:.9375rem}
+header nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}
+header nav a:focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:4px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;width:100%;max-width:800px;margin:0 auto;padding:1rem 1.5rem 4rem}
 h1{font-family:Geist,system-ui,sans-serif;font-weight:500;font-size:clamp(1.6rem,1.4rem + 0.6vw,1.875rem);line-height:1.2;letter-spacing:-0.02em;margin:0 0 1.5rem}
 p{margin:0 0 1rem;font-family:Literata,Georgia,serif;font-size:1.1875rem}
 .status{margin-top:1.5rem;font-style:italic;font-size:1.125rem;color:var(--soft)}
-nav{margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:.75rem}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:1.5px solid var(--ink);border-radius:999px;
+.btns{font-family:Geist,system-ui,sans-serif;margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border:1.5px solid var(--ink);border-radius:999px;
   color:var(--ink);text-decoration:none;font-weight:500;font-size:.9375rem}
-nav a:hover{background:var(--ink);color:var(--bg)}
-nav a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.btns a:hover{background:var(--ink);color:var(--bg)}
+.btns a:focus-visible{outline:3px solid var(--a);outline-offset:3px}
 svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
 .one{fill:var(--a)}.two{fill:var(--b)}.three{fill:var(--c)}.tie{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
 .blend{mix-blend-mode:multiply}
 @media (prefers-color-scheme:dark){.blend{mix-blend-mode:normal}}
 .art{order:-1;display:block;width:150px;padding:0;border:0;background:none;color:inherit;cursor:pointer;border-radius:12px;justify-self:start}
 .art:focus-visible{outline:3px solid var(--c);outline-offset:6px}
-@media (max-width:760px){body{align-items:start}main{gap:1.25rem;padding:2.5rem 1.5rem}.art{width:88px}}
+@media (max-width:760px){body{align-items:start}header{padding:1rem 1.25rem}main{gap:1.25rem;padding:1rem 1.5rem 2.5rem}.art{width:88px}}
 </style>
 </head>
 <body>
+<header><nav aria-label="Site"><a href="/work/">Work</a><a href="/personal/">Personal</a><a href="mailto:amy@typesynth.com">Get in touch</a></nav></header>
 <main>
   <section>
     <h1>Amy Keeney</h1>
@@ -52,12 +57,10 @@ svg{width:100%;height:auto;display:block;overflow:visible;isolation:isolate}
     <p>I came to tech as a writer and an artist, and I'm still both. When smart people are stuck, I look for words and pictures that get them moving.</p>
     <p>I've done this work at Microsoft and Nordstrom, on privacy notices and consent, on hardware and software, and lately on AI. Today I'm on a story-led design team, where we use story to shape what gets built and how it's explained.</p>
     <p>Away from work, I write for myself and take as many photos as I can.</p>
-    <nav>
-      <a href="/work/">Work</a>
-      <a href="/personal/">Personal</a>
+    <p class="btns">
       <a href="mailto:amy@typesynth.com">Get in touch</a>
       <a href="https://www.linkedin.com/in/amyckeeney">LinkedIn</a>
-    </nav>
+    </p>
   </section>
   <button class="art" id="motion" type="button" aria-label="Illustration of three round shapes in orange, yellow and blue, joined by lines.">
     <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
